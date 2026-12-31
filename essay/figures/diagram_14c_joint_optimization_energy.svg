@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="560" fill="#F8FAFC" rx="12"/>
+  <text x="30" y="36" font-size="18" font-weight="800" fill="#0F172A">全局联合能量优化 E(Θ)、虚实遮挡重投影与局部编辑保真机制图解</text>
+  <text x="30" y="57" font-size="12" fill="#475569">外层枚举 1–4 组离散候选（方向/圈数/绕前绕后），内层用 scipy.optimize.least_squares 在 15–25 维低维空间 &lt;50ms 求解全局最优 3D 轨迹</text>
+
+  <!-- Panel 1: Reprojection & Monotonic Arc-length Matching -->
+  <rect x="30" y="76" width="520" height="225" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="30" y="76" width="520" height="28" rx="10" fill="#DBEAFE"/>
+  <text x="44" y="95" font-size="12.5" font-weight="800" fill="#1E40AF">机制 1 · 3D→2D 重投影与单调弧长 / DTW 对应（E_sketch）</text>
+
+  <!-- 3D space mini box -->
+  <rect x="48" y="120" width="150" height="115" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="3,2"/>
+  <text x="58" y="137" font-size="10.5" font-weight="700" fill="#334155">3D 白模轨迹 C(u; Θ)</text>
+  <path d="M 68 210 C 85 155, 145 145, 180 185" fill="none" stroke="#2563EB" stroke-width="3"/>
+  <circle cx="84" cy="180" r="3.5" fill="#2563EB"/>
+  <circle cx="122" cy="158" r="3.5" fill="#2563EB"/>
+  <circle cx="164" cy="172" r="3.5" fill="#2563EB"/>
+  <text x="64" y="226" font-size="10" fill="#64748B">均匀参数采样 u_i</text>
+
+  <!-- Arrow π_K -->
+  <line x1="202" y1="176" x2="258" y2="176" stroke="#2563EB" stroke-width="2.4" marker-end="url(#m-blue)"/>
+  <text x="208" y="166" font-size="11.5" font-weight="800" fill="#1D4ED8">投影 π_K</text>
+
+  <!-- 2D image canvas -->
+  <rect x="266" y="120" width="265" height="115" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="276" y="137" font-size="10.5" font-weight="700" fill="#92400E">2D 原图画布：重投影 B̂(u) vs 红线 S</text>
+  <!-- Red rough user sketch -->
+  <path d="M 285 212 Q 335 162, 395 170 T 505 186" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+  <!-- Blue reprojected curve -->
+  <path d="M 288 205 Q 340 155, 398 162 T 502 178" fill="none" stroke="#2563EB" stroke-width="2.8"/>
+  <!-- Monotonic correspondence arrows -->
+  <line x1="322" y1="174" x2="320" y2="184" stroke="#059669" stroke-width="1.6"/>
+  <line x1="398" y1="162" x2="396" y2="170" stroke="#059669" stroke-width="1.6"/>
+  <line x1="464" y1="169" x2="466" y2="177" stroke="#059669" stroke-width="1.6"/>
+  <text x="278" y="226" font-size="10" fill="#DC2626">--- 用户手绘红线 S(φ(i))</text>
+  <text x="412" y="226" font-size="10" fill="#2563EB">━━ 重投影 B̂(u_i)</text>
+
+  <text x="48" y="260" font-size="10.8" fill="#334155">• <tspan font-weight="700">单调对应 φ(i)</tspan>：按 2D 弧长重采样或 DTW 对齐，避免手绘快慢不均拉歪 3D 轨迹</text>
+  <text x="48" y="280" font-size="10.8" fill="#334155">• <tspan font-weight="700">鲁棒核 ρ(·)</tspan>：使用 Huber / Soft-L1 损失，自动忽略用户手抖画出的尖刺噪点</text>
+
+  <!-- Panel 2: Occlusion + Clearance (Top-Down View) -->
+  <rect x="570" y="76" width="520" height="225" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="570" y="76" width="520" height="28" rx="10" fill="#FEE2E2"/>
+  <text x="584" y="95" font-size="12.5" font-weight="800" fill="#991B1B">机制 2 · 前后遮挡深度排序（E_occlusion）与白模解析防穿模（E_clearance）</text>
+
+  <!-- Camera eye -->
+  <polygon points="622,226 604,214 604,238" fill="#334155"/>
+  <text x="586" y="252" font-size="10.5" font-weight="700" fill="#334155">观察相机</text>
+  <!-- Depth ray -->
+  <line x1="622" y1="226" x2="820" y2="150" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="640" y="196" font-size="10" fill="#64748B">深度轴 z</text>
+
+  <!-- Object cylinder top-down + safety ring -->
+  <circle cx="725" cy="186" r="46" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <circle cx="725" cy="186" r="28" fill="#CBD5E1" stroke="#475569" stroke-width="1.6"/>
+  <text x="725" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">白模 O_m</text>
+  <text x="752" y="152" font-size="10" font-weight="700" fill="#DC2626">r_min + δ_safe</text>
+
+  <!-- Front solid arc (σ = +1) & Back dashed arc (σ = -1) -->
+  <path d="M 672 222 A 64 56 0 0 1 676 146" fill="none" stroke="#2563EB" stroke-width="3.2"/>
+  <path d="M 676 146 A 64 56 0 0 1 784 198" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#m-blue)"/>
+  <text x="628" y="138" font-size="10.5" font-weight="700" fill="#1D4ED8">前景经过 (σ=+1)</text>
+  <text x="628" y="151" font-size="9.5" fill="#1D4ED8">z_C &lt; z_O → 实线</text>
+  <text x="778" y="138" font-size="10.5" font-weight="700" fill="#6366F1">绕后经过 (σ=-1)</text>
+  <text x="778" y="151" font-size="9.5" fill="#6366F1">z_C &gt; z_O → 虚线</text>
+
+  <!-- Wall slab on right -->
+  <rect x="850" y="122" width="16" height="110" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+  <text x="858" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">墙板白模</text>
+  <line x1="850" y1="176" x2="812" y2="176" stroke="#059669" stroke-width="2" marker-end="url(#m-green)"/>
+  <text x="802" y="170" font-size="10" font-weight="700" fill="#059669">SDF≥δ</text>
+
+  <text x="888" y="142" font-size="11" font-weight="700" fill="#0F172A">符号含义：</text>
+  <text x="888" y="162" font-size="10.2" fill="#334155">• σ_{i,m} ∈ {+1,-1}：</text>
+  <text x="896" y="177" font-size="10" fill="#475569">遮挡先后符号</text>
+  <text x="888" y="197" font-size="10.2" fill="#334155">• ε_z：前后深度裕度</text>
+  <text x="888" y="217" font-size="10.2" fill="#334155">• δ_safe：防穿模净空</text>
+  <text x="588" y="276" font-size="10.5" fill="#475569">E_occlusion 决定 3D 深度谁在前谁在后；E_clearance 用解析 SDF 保证所有采样点 0 穿模</text>
+
+  <!-- Panel 3: Local Edit Preservation E_preserve -->
+  <rect x="30" y="318" width="520" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="30" y="318" width="520" height="28" rx="10" fill="#D1FAE5"/>
+  <text x="44" y="337" font-size="12.5" font-weight="800" fill="#065F46">机制 3 · 局部编辑零漂移保真（E_preserve = Σ_{k∉E} ||Θ_k - Θ_k^old||²）</text>
+
+  <text x="48" y="370" font-size="11" font-weight="700" fill="#475569">编辑前：</text>
+  <rect x="108" y="352" width="120" height="32" rx="6" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="168" y="372" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">Orbit (Cart)</text>
+  <line x1="228" y1="368" x2="250" y2="368" stroke="#64748B" stroke-width="1.8" marker-end="url(#m-dark)"/>
+  <rect x="252" y="352" width="120" height="32" rx="6" fill="#D1FAE5" stroke="#059669"/>
+  <text x="312" y="372" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">Follow (Curb)</text>
+  <line x1="372" y1="368" x2="394" y2="368" stroke="#64748B" stroke-width="1.8" marker-end="url(#m-dark)"/>
+  <rect x="396" y="352" width="136" height="32" rx="6" fill="#FFEDD5" stroke="#EA580C"/>
+  <text x="464" y="372" text-anchor="middle" font-size="11" font-weight="700" fill="#9A3412">Spiral (Lamp, 1圈)</text>
+
+  <text x="48" y="424" font-size="11" font-weight="700" fill="#0F172A">编辑后：</text>
+  <rect x="108" y="406" width="120" height="32" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="168" y="426" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">✓ 锁死 Θ₁^old</text>
+  <line x1="228" y1="422" x2="250" y2="422" stroke="#64748B" stroke-width="1.8" marker-end="url(#m-dark)"/>
+  <rect x="252" y="406" width="120" height="32" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="312" y="426" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">✓ 锁死 Θ₂^old</text>
+  <line x1="372" y1="422" x2="394" y2="422" stroke="#DC2626" stroke-width="2" marker-end="url(#m-red)"/>
+  <rect x="396" y="406" width="136" height="32" rx="6" fill="#FEF3C7" stroke="#DC2626" stroke-width="2"/>
+  <text x="464" y="426" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">↑ 重优化 (2圈)</text>
+
+  <text x="48" y="466" font-size="10.8" fill="#334155">• <tspan font-weight="700">E_edit</tspan>：用户本次修改所波及的交互段及相邻 Transition 集合</text>
+  <text x="48" y="486" font-size="10.8" fill="#334155">• <tspan font-weight="700">k ∉ E_edit</tspan>：未被修改的其余段落通过二次惩罚项严格锚定在原解 Θ_k^old</text>
+  <text x="48" y="508" font-size="10.8" fill="#059669" font-weight="700">结果：局部修改 2D 红线时，未编辑段偏差 &lt; 10⁻⁴，彻底告别全局漂移！</text>
+
+  <!-- Panel 4: Two-Level Hybrid Solver -->
+  <rect x="570" y="318" width="520" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="570" y="318" width="520" height="28" rx="10" fill="#EDE9FE"/>
+  <text x="584" y="337" font-size="12.5" font-weight="800" fill="#5B21B6">机制 4 · 离散-连续两层混合求解架构（毫秒级实时）</text>
+
+  <rect x="590" y="360" width="480" height="54" rx="7" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="604" y="380" font-size="11.5" font-weight="800" fill="#5B21B6">外层 · 离散候选枚举（仅 1–4 组，由 VLM + 几何验真剪枝）</text>
+  <text x="604" y="400" font-size="10.5" fill="#475569">枚举：交互原语歧义（如 Orbit vs Weave）、环绕方向 σ ∈ {+1,-1}、圈数 N、绕前/绕后</text>
+
+  <line x1="830" y1="414" x2="830" y2="436" stroke="#5B21B6" stroke-width="2" marker-end="url(#m-dark)"/>
+
+  <rect x="590" y="438" width="480" height="54" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="604" y="458" font-size="11.5" font-weight="800" fill="#1D4ED8">内层 · 连续最小二乘优化（scipy.optimize.least_squares, TRF + Soft-L1）</text>
+  <text x="604" y="478" font-size="10.5" fill="#475569">变量仅 15–25 维（Θ₁..Θ_K + 过渡控制点），带盒式硬边界 bounds，单次求解 &lt; 50ms</text>
+
+  <text x="590" y="518" font-size="11" font-weight="700" fill="#0F172A">选取代价 E* 最低的候选 → 输出 3D 路径 M_path（移交 Director）+ 2D 虚实重绘线（回传前端）</text>
+</svg>

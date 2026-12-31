@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="a-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="a-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="600" fill="#F8FAFC" rx="12"/>
+  <text x="30" y="36" font-size="18" font-weight="800" fill="#0F172A">4 + 1 运镜原语的局部低维参数化 Θ_k 与显式 Transition 过渡段图解</text>
+  <text x="30" y="57" font-size="12" fill="#475569">把 300 帧 × 3 = 900 个自由坐标，压缩为每段仅 3–6 个具象物理参数 Θ_k（局部进度 ū_k ∈ [0, 1]），段间用三次 B-Spline 按 G² 几何连续缝合</text>
+
+  <!-- 2x2 Grid for 4 Core Primitives -->
+  <!-- 1. Orbit -->
+  <rect x="30" y="76" width="520" height="195" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="30" y="76" width="520" height="28" rx="10" fill="#DBEAFE"/>
+  <text x="44" y="95" font-size="12.5" font-weight="800" fill="#1E40AF">1. Orbit（平面环绕） · Θ = {r, θ₀, θ₁, h₀}（4 维）</text>
+  <!-- Orbit diagram -->
+  <ellipse cx="155" cy="196" rx="34" ry="12" fill="#E2E8F0" stroke="#64748B" stroke-width="1.3"/>
+  <rect x="121" y="160" width="68" height="36" fill="#F1F5F9" opacity="0.9"/>
+  <line x1="121" y1="160" x2="121" y2="196" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="189" y1="160" x2="189" y2="196" stroke="#64748B" stroke-width="1.3"/>
+  <ellipse cx="155" cy="160" rx="34" ry="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <!-- Orbit ring back (dashed) and front (solid) -->
+  <path d="M 75 170 A 80 28 0 0 1 235 170" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-dasharray="5,4"/>
+  <path d="M 235 170 A 80 28 0 0 1 82 178" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#a-blue)"/>
+  <!-- Center, radius, height -->
+  <circle cx="155" cy="196" r="3.5" fill="#DC2626"/>
+  <text x="142" y="211" font-size="11" font-weight="700" fill="#DC2626">O</text>
+  <line x1="155" y1="170" x2="235" y2="170" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="195" y="164" font-size="11" font-weight="700" fill="#DC2626">r ≥ r_min+δ</text>
+  <line x1="75" y1="170" x2="75" y2="196" stroke="#059669" stroke-width="1.8"/>
+  <text x="48" y="188" font-size="11" font-weight="700" fill="#059669">h₀</text>
+  <circle cx="235" cy="170" r="4" fill="#2563EB"/>
+  <text x="240" y="174" font-size="10.5" font-weight="700" fill="#1D4ED8">θ₀</text>
+  <text x="64" y="156" font-size="10" fill="#64748B">绕后虚线</text>
+  <!-- Params text -->
+  <text x="275" y="128" font-size="11" font-weight="700" fill="#0F172A">C = O + r cosθ·e₁ + r sinθ·e₂ + h₀·u</text>
+  <text x="275" y="150" font-size="10.5" fill="#334155">• r：环绕半径（保证大于白模安全半径）</text>
+  <text x="275" y="168" font-size="10.5" fill="#334155">• θ₀ → θ₁：起止方位角（顺/逆时针 σ=±1）</text>
+  <text x="275" y="186" font-size="10.5" fill="#334155">• h₀：相对底座的恒定飞行高度（h'≈0）</text>
+  <text x="275" y="206" font-size="10.5" fill="#334155">• e₁, e₂：垂直于竖直轴 u 的水平正交基</text>
+  <text x="275" y="232" font-size="10.5" fill="#2563EB" font-weight="600">直观编辑：拉大红圈 = 仅调大 r</text>
+
+  <!-- 2. Spiral -->
+  <rect x="570" y="76" width="520" height="195" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="570" y="76" width="520" height="28" rx="10" fill="#FFEDD5"/>
+  <text x="584" y="95" font-size="12.5" font-weight="800" fill="#9A3412">2. Spiral（螺旋缠绕） · Θ = {r₀, r₁, θ₀, Δθ, h₀, h₁}（6 维）</text>
+  <!-- Lamp pole -->
+  <rect x="668" y="122" width="16" height="122" fill="#E2E8F0" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="676" y1="244" x2="676" y2="112" stroke="#475569" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <text x="684" y="118" font-size="11" font-weight="700" fill="#475569">a</text>
+  <!-- Spiral turns -->
+  <path d="M 632 232 C 632 216, 720 216, 720 202 C 720 188, 636 188, 636 172 C 636 156, 716 156, 716 142 C 716 130, 668 128, 650 124" fill="none" stroke="#EA580C" stroke-width="2.8" marker-end="url(#a-orange)"/>
+  <!-- Height markers -->
+  <line x1="605" y1="232" x2="605" y2="124" stroke="#059669" stroke-width="1.8" marker-start="url(#a-green)" marker-end="url(#a-green)"/>
+  <text x="580" y="234" font-size="10.5" font-weight="700" fill="#059669">h₀</text>
+  <text x="580" y="130" font-size="10.5" font-weight="700" fill="#059669">h₁</text>
+  <text x="726" y="180" font-size="10.5" font-weight="700" fill="#EA580C">N 圈 (Δθ)</text>
+  <!-- Params text -->
+  <text x="782" y="128" font-size="11" font-weight="700" fill="#0F172A">h(ū) = h₀ + (h₁ - h₀)·ū（单调爬升）</text>
+  <text x="782" y="150" font-size="10.5" fill="#334155">• r₀ → r₁：底部到顶部的螺旋半径变化</text>
+  <text x="782" y="168" font-size="10.5" fill="#334155">• Δθ = σ·2πN：单一连续转角自由度</text>
+  <text x="782" y="186" font-size="10.5" fill="#334155">• h₀ → h₁：起始高度与终止爬升高度</text>
+  <text x="782" y="206" font-size="10.5" fill="#334155">• a：细长地标（路灯/铁塔）主轴向量</text>
+  <text x="782" y="232" font-size="10.5" fill="#EA580C" font-weight="600">直观编辑：多绕一圈 = 仅改 N，拉高终点 = 改 h₁</text>
+
+  <!-- 3. Follow -->
+  <rect x="30" y="286" width="520" height="175" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="30" y="286" width="520" height="28" rx="10" fill="#D1FAE5"/>
+  <text x="44" y="305" font-size="12.5" font-weight="800" fill="#065F46">3. Follow（沿边/沿路跟随） · Θ = {s₀, s₁, d, h}（仅 4 维）</text>
+  <!-- Curb curve + offset camera path -->
+  <path d="M 55 430 Q 145 360, 245 395" fill="none" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <text x="52" y="448" font-size="11" font-weight="700" fill="#475569">路缘/小路 Γ(s)</text>
+  <path d="M 75 400 Q 155 335, 245 365" fill="none" stroke="#059669" stroke-width="3" marker-end="url(#a-green)"/>
+  <line x1="148" y1="382" x2="152" y2="352" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="157" y="372" font-size="11" font-weight="700" fill="#DC2626">d·n + h·u</text>
+  <circle cx="75" cy="400" r="4" fill="#059669"/>
+  <text x="58" y="395" font-size="10.5" font-weight="700" fill="#059669">s₀</text>
+  <text x="247" y="362" font-size="10.5" font-weight="700" fill="#059669">s₁</text>
+  <!-- Params text -->
+  <text x="275" y="338" font-size="11" font-weight="700" fill="#0F172A">C = Γ(s(ū)) + d·n(s) + h·u</text>
+  <text x="275" y="360" font-size="10.5" fill="#334155">• s₀ → s₁：沿引导曲线 Γ(s) 的起止弧长</text>
+  <text x="275" y="378" font-size="10.5" fill="#334155">• d：沿侧向法矢 n 的横向间距（贴墙 d ≥ d_safe）</text>
+  <text x="275" y="396" font-size="10.5" fill="#334155">• h：相对地面的离地高度</text>
+  <text x="275" y="422" font-size="10.5" fill="#059669" font-weight="600">直观编辑：拖近路缘 = 仅减小横向偏距 d</text>
+
+  <!-- 4. Weave -->
+  <rect x="570" y="286" width="520" height="175" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="570" y="286" width="520" height="28" rx="10" fill="#EDE9FE"/>
+  <text x="584" y="305" font-size="12.5" font-weight="800" fill="#5B21B6">4. Weave（穿孔/穿梭） · Θ = {ℓ_in, ℓ_out, δ_in, δ_mid, δ_out, h}（6 维）</text>
+  <!-- Portal pillars -->
+  <rect x="615" y="340" width="18" height="92" fill="#E2E8F0" stroke="#475569" stroke-width="1.4"/>
+  <rect x="720" y="340" width="18" height="92" fill="#E2E8F0" stroke="#475569" stroke-width="1.4"/>
+  <rect x="615" y="334" width="123" height="12" fill="#CBD5E1" stroke="#475569" stroke-width="1.4"/>
+  <!-- Quadratic Bezier control polygon (dashed) -->
+  <polyline points="602,438 677,392 746,368" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <!-- Curved diagonal piercing path (quadratic Bezier) -->
+  <path d="M 602 438 Q 677 392 746 368" fill="none" stroke="#7C3AED" stroke-width="3" marker-end="url(#a-purple)"/>
+  <!-- Control points P_in, P_mid, P_out -->
+  <circle cx="602" cy="438" r="3.8" fill="#7C3AED"/>
+  <text x="582" y="452" font-size="10" font-weight="700" fill="#7C3AED">P_in</text>
+  <circle cx="677" cy="392" r="4.5" fill="#0891B2"/>
+  <text x="683" y="405" font-size="10.5" font-weight="700" fill="#0E7490">P_mid (O_p)</text>
+  <circle cx="746" cy="368" r="3.8" fill="#7C3AED"/>
+  <text x="730" y="360" font-size="10" font-weight="700" fill="#7C3AED">P_out</text>
+  <!-- Params text -->
+  <text x="768" y="338" font-size="10.8" font-weight="700" fill="#0F172A">3点二次 Bézier：(1-ū)²P_in + 2(1-ū)ūP_mid + ū²P_out</text>
+  <text x="768" y="359" font-size="10.5" fill="#334155">• ℓ_in, ℓ_out：门前/门后纵向引道深度</text>
+  <text x="768" y="377" font-size="10.5" fill="#334155">• δ_in, δ_out：入口/出口横向偏移（支持斜穿弧线）</text>
+  <text x="768" y="395" font-size="10.5" fill="#334155">• δ_mid, h：过门居中约束 |δ_mid| ≤ w_p/2 - δ_safe</text>
+  <text x="768" y="422" font-size="10.5" fill="#7C3AED" font-weight="600">唯一负空间交互：自然斜穿双树/铁塔拱门且 0 撞门柱</text>
+
+  <!-- Bottom Strip: Transition Segment Stitching -->
+  <rect x="30" y="478" width="1060" height="104" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="30" y="478" width="1060" height="26" rx="10" fill="#1E293B"/>
+  <text x="46" y="496" font-size="12" font-weight="700" fill="#FFFFFF">+ 显式过渡段 Transition（J_{k,k+1}，3–6 维）：带 1–2 个自由控制点 Q_mid 的三次 B-Spline，按弧长归一化 G² 几何连续无缝缝合</text>
+
+  <!-- Boxes in pipeline -->
+  <rect x="52" y="518" width="150" height="48" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="127" y="538" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">S₁ · Orbit</text>
+  <text x="127" y="555" text-anchor="middle" font-size="10" fill="#334155">水果车柱系 (Θ₁)</text>
+
+  <line x1="202" y1="542" x2="238" y2="542" stroke="#475569" stroke-width="2" marker-end="url(#a-slate)"/>
+
+  <rect x="240" y="518" width="136" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="308" y="538" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">J₁,₂ · Transition</text>
+  <text x="308" y="555" text-anchor="middle" font-size="9.5" fill="#475569">G² 位置/单位切矢/曲率</text>
+
+  <line x1="376" y1="542" x2="412" y2="542" stroke="#475569" stroke-width="2" marker-end="url(#a-slate)"/>
+
+  <rect x="414" y="518" width="150" height="48" rx="7" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+  <text x="489" y="538" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">S₂ · Follow</text>
+  <text x="489" y="555" text-anchor="middle" font-size="10" fill="#334155">广场路缘标架 (Θ₂)</text>
+
+  <line x1="564" y1="542" x2="600" y2="542" stroke="#475569" stroke-width="2" marker-end="url(#a-slate)"/>
+
+  <rect x="602" y="518" width="150" height="48" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="677" y="538" text-anchor="middle" font-size="12" font-weight="800" fill="#5B21B6">S₃ · Weave</text>
+  <text x="677" y="555" text-anchor="middle" font-size="10" fill="#334155">双树门框 Bézier (Θ₃)</text>
+
+  <line x1="752" y1="542" x2="788" y2="542" stroke="#475569" stroke-width="2" marker-end="url(#a-slate)"/>
+
+  <rect x="790" y="518" width="120" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="850" y="538" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">J₃,₄ · Trans</text>
+  <text x="850" y="555" text-anchor="middle" font-size="9.5" fill="#475569">Q_mid 自由绕障衔接</text>
+
+  <line x1="910" y1="542" x2="942" y2="542" stroke="#475569" stroke-width="2" marker-end="url(#a-slate)"/>
+
+  <rect x="944" y="518" width="126" height="48" rx="7" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+  <text x="1007" y="538" text-anchor="middle" font-size="12" font-weight="800" fill="#9A3412">S₄ · Spiral</text>
+  <text x="1007" y="555" text-anchor="middle" font-size="10" fill="#334155">路灯柱系 (Θ₄)</text>
+</svg>

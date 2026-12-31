@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B6E8C"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C94A4A"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="430" rx="14" fill="#F8FAFC"/>
+  <text x="560" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">From 2D Sketch to Cinematic 3D Trajectory — 理论架构与系统闭环总览</text>
+
+  <!-- Input box -->
+  <rect x="26" y="72" width="160" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="26" y="72" width="160" height="32" rx="10" fill="#E2E8F0"/>
+  <text x="106" y="93" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">用户输入 (Input)</text>
+  <rect x="44" y="118" width="124" height="46" rx="6" fill="#F1F5F9" stroke="#94A3B8"/>
+  <text x="106" y="138" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Scene Img</text>
+  <text x="106" y="155" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#64748B">单张静态参考图</text>
+  <rect x="44" y="176" width="124" height="52" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <path d="M 58 214 Q 82 188 106 206 T 154 192" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="106" y="223" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#991B1B">2D Freehand Stroke</text>
+
+  <!-- Arrow 1 -->
+  <line x1="186" y1="157" x2="226" y2="157" stroke="#3B6E8C" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Three-pillar Theory Stack -->
+  <rect x="234" y="58" width="380" height="296" rx="12" fill="#FFFFFF" stroke="#3B6E8C" stroke-width="2"/>
+  <rect x="234" y="58" width="380" height="34" rx="12" fill="#3B6E8C"/>
+  <text x="424" y="80" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Skill-Augmented VLM Director（三层理论知识注入）</text>
+
+  <!-- Pillar 1 -->
+  <rect x="252" y="106" width="344" height="70" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="266" y="127" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">① 空间物理层 · Gibson Ecological Affordance</text>
+  <text x="266" y="146" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#334155">独立体(Wrapping) / 孔洞(Piercing, A/S≥1.3) / 平面 / 路径</text>
+  <text x="266" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#64748B">→ Stage 1 空间路由：解决 2D→3D 歧义、分段切分、严禁穿模</text>
+
+  <!-- Pillar 2 -->
+  <rect x="252" y="188" width="344" height="70" rx="8" fill="#F0FDF4" stroke="#86EFAC"/>
+  <text x="266" y="209" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#15803D">② 构图美学层 · Christie Composition &amp; Director Skills</text>
+  <text x="266" y="228" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#334155">6 Position × 3 Orientation · 三分法/留白 · 地平线锁定 · 焦段</text>
+  <text x="266" y="246" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#64748B">→ Stage 2 按需挂载镜头修辞与导演风格 Skill（艺术升维）</text>
+
+  <!-- Pillar 3 -->
+  <rect x="252" y="270" width="344" height="70" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="266" y="291" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#C2410C">③ 节奏动态层 · Kinematic Pacing &amp; Comfort</text>
+  <text x="266" y="310" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#334155">2/3 &amp; 3D 1/6 幂律 · ASC 7 秒法则 · 过孔光流减速 · 1/f 对比</text>
+  <text x="266" y="328" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#64748B">→ 环绕视觉驻留降速、直道提速、起落幅定格、段间阻尼</text>
+
+  <!-- Arrow 2 -->
+  <line x1="614" y1="157" x2="656" y2="157" stroke="#3B6E8C" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Mixed-Initiative UI -->
+  <rect x="664" y="72" width="196" height="170" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+  <rect x="664" y="72" width="196" height="32" rx="10" fill="#475569"/>
+  <text x="762" y="93" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">④ 人机协同闭环 (HCI)</text>
+  <text x="762" y="126" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#1E293B">Redrawn Stroke</text>
+  <text x="762" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#64748B">可视化分段 · 锚点 · 导演说明</text>
+  <rect x="688" y="160" width="148" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="762" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#92400E">No Satisfy → User Edit</text>
+  <text x="762" y="216" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#15803D" font-weight="600">Satisfy → 进入渲染</text>
+
+  <!-- Feedback loop arrow -->
+  <path d="M 762 242 L 762 384 L 424 384 L 424 358" fill="none" stroke="#C94A4A" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrRed)"/>
+  <text x="593" y="376" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#C94A4A" font-weight="600">局部修改笔触 / 切换导演风格 Skill（Mixed-Initiative）</text>
+
+  <!-- Arrow 3 -->
+  <line x1="860" y1="157" x2="900" y2="157" stroke="#3B6E8C" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Blender Output -->
+  <rect x="908" y="72" width="186" height="170" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <rect x="908" y="72" width="186" height="32" rx="10" fill="#0F766E"/>
+  <text x="1001" y="93" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Blender 确定性编译</text>
+  <text x="924" y="126" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#0F172A">• 3D 无碰撞样条 P(s)</text>
+  <text x="924" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#0F172A">• 1/6 幂律重映射 s(t)</text>
+  <text x="924" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#0F172A">• Damped Track + Roll=0</text>
+  <text x="924" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#0F172A">• 焦距动画 + MP4 渲染</text>
+  <text x="924" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E">→ 导出四层量化评测指标</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" width="1040" height="340">
+  <rect width="1040" height="340" rx="14" fill="#F8FAFC"/>
+  <text x="520" y="32" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">美学 Skill 四层全链路量化评测体系（对齐 SIGGRAPH + ECCV + CVPR 顶会标准）</text>
+
+  <!-- Tier 4 Top -->
+  <rect x="260" y="54" width="520" height="58" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+  <text x="280" y="78" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#991B1B">Tier 4 · 人类用户研究 (Human User Study)</text>
+  <text x="280" y="99" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#334155">双盲 2AFC / AUR 排名 (GenDoP) · 6 维 Likert 箱线图 (Galvane) · 对比 Blender 手动耗时</text>
+
+  <!-- Tier 3 -->
+  <rect x="190" y="122" width="660" height="58" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.8"/>
+  <text x="210" y="146" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#9A3412">Tier 3 · 渲染视频美学层 (Rendered Video Aesthetics — 对齐 FilmFlow 2026)</text>
+  <text x="210" y="167" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#334155">DOVER-Aesthetic ↑ · VideoReward Align &amp; Motion ↑ · CameraBench Probe ↑ · RAFT 边缘峰值光流 ↓</text>
+
+  <!-- Tier 2 -->
+  <rect x="115" y="190" width="810" height="58" rx="8" fill="#F0FDF4" stroke="#22C55E" stroke-width="1.8"/>
+  <text x="135" y="214" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#166534">Tier 2 · Blender 3D 轨迹与运动学层 (Trajectory &amp; Kinematics — Python 毫秒级精确算)</text>
+  <text x="135" y="235" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#334155">草图投影忠实度 ↓ · 碰撞率/出画率/遮挡率 ↓ · Jerk/Snap ↓ · 3D 幂律 R² ↑ · 7秒法则合规率 ↑ · FD_CLaTr ↓</text>
+
+  <!-- Tier 1 Base -->
+  <rect x="40" y="258" width="960" height="58" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="60" y="282" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E40AF">Tier 1 · VLM 规划层 (JSON Plan-Level — 跑完千问 VL 即可秒级自动评测与快速迭代)</text>
+  <text x="60" y="303" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#334155">合法组合与 Gibson 零禁忌率 ↑ · 分段边界 IoU / 动作 F1 ↑ · 艺术自由度激活率 ↑ · 风格 Skill 响应分化显著性 ↑</text>
+</svg>

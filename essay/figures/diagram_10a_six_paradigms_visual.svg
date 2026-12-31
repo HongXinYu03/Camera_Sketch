@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680">
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 14; }
+      .title { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 22px; font-weight: 700; fill: #0F172A; }
+      .sub { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 13px; fill: #64748B; }
+      .ctitle { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .badge { font-family: "SF Mono", ui-monospace, monospace; font-size: 11px; font-weight: 600; }
+      .desc { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 12.5px; fill: #334155; }
+      .note { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11.5px; fill: #64748B; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0EA5E9"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="680" class="bg"/>
+  <text x="36" y="42" class="title">六大主流相机轨迹建模方式：一图看懂核心区别</text>
+  <text x="36" y="64" class="sub">同样一条 3D 运镜，不同论文用截然不同的“数学语言”来描述它</text>
+
+  <!-- Card 1: Raw 7-DoF -->
+  <g transform="translate(36, 86)">
+    <rect width="336" height="270" class="card"/>
+    <rect x="16" y="16" width="84" height="22" rx="11" fill="#E2E8F0"/>
+    <text x="58" y="31" text-anchor="middle" class="badge" fill="#334155">1. 原始 7-DoF</text>
+    <text x="110" y="32" class="ctitle">世界坐标 + 外参矩阵</text>
+    <!-- Illustration -->
+    <g transform="translate(20, 52)">
+      <rect width="296" height="128" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <!-- World XYZ axes -->
+      <line x1="40" y1="104" x2="96" y2="104" stroke="#EF4444" stroke-width="2"/>
+      <line x1="40" y1="104" x2="40" y2="48" stroke="#22C55E" stroke-width="2"/>
+      <line x1="40" y1="104" x2="18" y2="120" stroke="#3B82F6" stroke-width="2"/>
+      <text x="100" y="108" font-size="10" fill="#EF4444">X</text>
+      <text x="36" y="42" font-size="10" fill="#22C55E">Z</text>
+      <!-- Camera box & raw numbers -->
+      <rect x="128" y="42" width="44" height="28" rx="4" fill="#334155"/>
+      <polygon points="172,49 188,41 188,71 172,63" fill="#64748B"/>
+      <text x="198" y="44" font-family="SF Mono, monospace" font-size="10.5" fill="#0F172A">x, y, z</text>
+      <text x="198" y="61" font-family="SF Mono, monospace" font-size="10.5" fill="#0F172A">rx, ry, rz</text>
+      <text x="198" y="78" font-family="SF Mono, monospace" font-size="10.5" fill="#0EA5E9">lens f</text>
+      <text x="148" y="114" text-anchor="middle" font-size="11" fill="#64748B">逐帧写死 7 个世界空间绝对数字</text>
+    </g>
+    <text x="18" y="204" class="desc">用人话：像记账本一样，每一帧直接记下</text>
+    <text x="18" y="222" class="desc">相机在世界里的位置、转角和焦距。</text>
+    <text x="18" y="248" class="note">代表：MotionCtrl (2024) · Blender 原生 K 帧</text>
+  </g>
+
+  <!-- Card 2: Toric Space -->
+  <g transform="translate(392, 86)">
+    <rect width="336" height="270" class="card"/>
+    <rect x="16" y="16" width="96" height="22" rx="11" fill="#E0F2FE"/>
+    <text x="64" y="31" text-anchor="middle" class="badge" fill="#0369A1">2. Toric Space</text>
+    <text x="122" y="32" class="ctitle">围着主体画构图圆环</text>
+    <!-- Illustration -->
+    <g transform="translate(20, 52)">
+      <rect width="296" height="128" rx="10" fill="#F0F9FF" stroke="#BAE6FD"/>
+      <!-- Toric ring around subject -->
+      <ellipse cx="115" cy="70" rx="76" ry="34" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="5,3"/>
+      <!-- Subject monument -->
+      <circle cx="115" cy="64" r="11" fill="#F59E0B"/>
+      <text x="115" y="92" text-anchor="middle" font-size="10.5" fill="#B45309">主体 (Target)</text>
+      <!-- Camera on ring -->
+      <circle cx="46" cy="56" r="7" fill="#0284C7"/>
+      <line x1="53" y1="57" x2="103" y2="63" stroke="#0284C7" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+      <!-- Screen framing box -->
+      <rect x="210" y="32" width="70" height="48" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+      <line x1="233" y1="32" x2="233" y2="80" stroke="#BAE6FD"/>
+      <line x1="257" y1="32" x2="257" y2="80" stroke="#BAE6FD"/>
+      <circle cx="233" cy="52" r="5" fill="#F59E0B"/>
+      <text x="245" y="96" text-anchor="middle" font-size="10" fill="#0369A1">屏幕 (xs, ys)</text>
+      <text x="245" y="110" text-anchor="middle" font-size="10" fill="#0369A1">天然 Roll = 0°</text>
+    </g>
+    <text x="18" y="204" class="desc">用人话：不管世界坐标，直接说“离主体多</text>
+    <text x="18" y="222" class="desc">远、从哪面看、把它放在屏幕三分线上”。</text>
+    <text x="18" y="248" class="note">代表：Lino (2015) · Galvane (2018)</text>
+  </g>
+
+  <!-- Card 3: Relative Delta 6-DoF -->
+  <g transform="translate(748, 86)">
+    <rect width="336" height="270" class="card"/>
+    <rect x="16" y="16" width="100" height="22" rx="11" fill="#FEF3C7"/>
+    <text x="66" y="31" text-anchor="middle" class="badge" fill="#B45309">3. 相对增量 6D</text>
+    <text x="126" y="32" class="ctitle">一步一步记“挪了多少”</text>
+    <!-- Illustration -->
+    <g transform="translate(20, 52)">
+      <rect width="296" height="128" rx="10" fill="#FFFBEB" stroke="#FDE68A"/>
+      <circle cx="48" cy="86" r="6" fill="#D97706"/>
+      <circle cx="116" cy="54" r="6" fill="#D97706"/>
+      <circle cx="188" cy="64" r="6" fill="#D97706"/>
+      <circle cx="252" cy="38" r="6" fill="#D97706"/>
+      <line x1="54" y1="83" x2="108" y2="57" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+      <line x1="122" y1="55" x2="180" y2="63" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+      <line x1="194" y1="62" x2="244" y2="41" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+      <text x="80" y="56" font-family="SF Mono, monospace" font-size="10" fill="#92400E">Δp₁, ΔR₁</text>
+      <text x="152" y="48" font-family="SF Mono, monospace" font-size="10" fill="#92400E">Δp₂, ΔR₂</text>
+      <text x="218" y="38" font-family="SF Mono, monospace" font-size="10" fill="#92400E">Δp₃, ΔR₃</text>
+      <text x="148" y="114" text-anchor="middle" font-size="11" fill="#92400E">以起点归一，供扩散/自回归网络学习</text>
+    </g>
+    <text x="18" y="204" class="desc">用人话：不记绝对地址，只记“比上一帧往</text>
+    <text x="18" y="222" class="desc">前挪了 5cm、左转了 1°”，方便 AI 训练。</text>
+    <text x="18" y="248" class="note">代表：E.T. (2024) · CCD (2024) · GenDoP (2025)</text>
+  </g>
+
+  <!-- Card 4: DIRSPEED -->
+  <g transform="translate(36, 378)">
+    <rect width="336" height="270" class="card"/>
+    <rect x="16" y="16" width="94" height="22" rx="11" fill="#D1FAE5"/>
+    <text x="63" y="31" text-anchor="middle" class="badge" fill="#047857">4. DIRSPEED</text>
+    <text x="120" y="32" class="ctitle">方向与速度彻底拆开</text>
+    <!-- Illustration -->
+    <g transform="translate(20, 52)">
+      <rect width="296" height="128" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <!-- Direction arrows -->
+      <path d="M 32 76 Q 110 24, 180 68 T 266 44" fill="none" stroke="#10B981" stroke-width="2.5" marker-end="url(#arr-emerald)"/>
+      <text x="148" y="26" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">方向向量 d(t)：往哪走</text>
+      <!-- Speed bar chart below -->
+      <rect x="38" y="98" width="26" height="14" rx="2" fill="#34D399"/>
+      <rect x="74" y="88" width="26" height="24" rx="2" fill="#10B981"/>
+      <rect x="110" y="78" width="26" height="34" rx="2" fill="#059669"/>
+      <rect x="146" y="96" width="26" height="16" rx="2" fill="#34D399"/>
+      <rect x="182" y="102" width="26" height="10" rx="2" fill="#6EE7B7"/>
+      <text x="242" y="108" font-size="11" font-weight="600" fill="#047857">速度 v(t)</text>
+    </g>
+    <text x="18" y="204" class="desc">用人话：路线形状归路线，快慢节奏归节</text>
+    <text x="18" y="222" class="desc">奏；论文证明“速度变化”才是导演风格精髓。</text>
+    <text x="18" y="248" class="note">代表：Zhou et al. (2026) · Seeing w/o Pixels</text>
+  </g>
+
+  <!-- Card 5: Plucker Rays -->
+  <g transform="translate(392, 378)">
+    <rect width="336" height="270" class="card"/>
+    <rect x="16" y="16" width="96" height="22" rx="11" fill="#EDE9FE"/>
+    <text x="64" y="31" text-anchor="middle" class="badge" fill="#6D28D9">5. Plücker 射线</text>
+    <text x="122" y="32" class="ctitle">每个像素射出 3D 光线</text>
+    <!-- Illustration -->
+    <g transform="translate(20, 52)">
+      <rect width="296" height="128" rx="10" fill="#F5F3FF" stroke="#DDD6FE"/>
+      <!-- Camera origin -->
+      <circle cx="48" cy="64" r="6" fill="#7C3AED"/>
+      <!-- Image plane grid -->
+      <rect x="108" y="30" width="52" height="68" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.5"/>
+      <line x1="125" y1="30" x2="125" y2="98" stroke="#DDD6FE"/>
+      <line x1="143" y1="30" x2="143" y2="98" stroke="#DDD6FE"/>
+      <line x1="108" y1="52" x2="160" y2="52" stroke="#DDD6FE"/>
+      <line x1="108" y1="75" x2="160" y2="75" stroke="#DDD6FE"/>
+      <!-- Rays shooting through pixels -->
+      <line x1="48" y1="64" x2="262" y2="24" stroke="#8B5CF6" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+      <line x1="48" y1="64" x2="266" y2="64" stroke="#8B5CF6" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+      <line x1="48" y1="64" x2="262" y2="104" stroke="#8B5CF6" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+      <text x="218" y="54" font-family="SF Mono, monospace" font-size="10" fill="#5B21B6">(o × d, d)</text>
+      <text x="148" y="118" text-anchor="middle" font-size="11" fill="#5B21B6">外参移动 + 内参 Zoom 全合一进像素网格</text>
+    </g>
+    <text x="18" y="204" class="desc">用人话：把相机变成无数条穿过像素的 3D</text>
+    <text x="18" y="222" class="desc">激光线，专为视频扩散模型对齐像素而生。</text>
+    <text x="18" y="248" class="note">代表：CameraCtrl (ICLR 2025 / arXiv 2024)</text>
+  </g>
+
+  <!-- Card 6: Declarative Grammar -->
+  <g transform="translate(748, 378)">
+    <rect width="336" height="270" class="card"/>
+    <rect x="16" y="16" width="100" height="22" rx="11" fill="#FCE7F3"/>
+    <text x="66" y="31" text-anchor="middle" class="badge" fill="#BE185D">6. 声明式文法</text>
+    <text x="126" y="32" class="ctitle">用导演脚本/JSON 指挥</text>
+    <!-- Illustration -->
+    <g transform="translate(20, 52)">
+      <rect width="296" height="128" rx="10" fill="#FDF2F8" stroke="#FBCFE8"/>
+      <rect x="18" y="16" width="260" height="96" rx="8" fill="#FFFFFF" stroke="#F9A8D4"/>
+      <text x="30" y="38" font-family="SF Mono, monospace" font-size="11" fill="#9D174D">{ "action": "Orbit + Aim",</text>
+      <text x="30" y="56" font-family="SF Mono, monospace" font-size="11" fill="#0F172A">  "proxy": "Central Monument",</text>
+      <text x="30" y="74" font-family="SF Mono, monospace" font-size="11" fill="#0369A1">  "framing": "Center / MS",</text>
+      <text x="30" y="92" font-family="SF Mono, monospace" font-size="11" fill="#047857">  "pacing": "Slow (Dwell)" }</text>
+    </g>
+    <text x="18" y="204" class="desc">用人话：像导演给摄影师写分镜本，只说</text>
+    <text x="18" y="222" class="desc">“慢速环绕纪念碑”，具体算坐标交给程序。</text>
+    <text x="18" y="248" class="note">代表：PSL (2015) · FilmFlow (2026) · 我们的 Skill</text>
+  </g>
+</svg>

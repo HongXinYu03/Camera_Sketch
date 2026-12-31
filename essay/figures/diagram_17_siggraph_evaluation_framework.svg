@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 470" width="1160" height="470">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="470" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="580" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">SIGGRAPH '27 评测体系总览：3 大基线 × 5 组消融 × 3 大评测板块</text>
+  <text x="580" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#64748B">聚焦 5 类 2D+3D Proxy · 4+1 参数化原语 · 混合联合优化 E(Θ) · 3D→2D 遮挡重投影与零漂移编辑闭环</text>
+
+  <!-- Left Column: Comparison Targets -->
+  <rect x="24" y="74" width="276" height="372" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="24" y="74" width="276" height="34" rx="12" fill="#334155"/>
+  <text x="162" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">对比对象（Baselines &amp; Ablations）</text>
+
+  <!-- Ours -->
+  <rect x="38" y="120" width="248" height="46" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="50" y="139" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">★ Ours（单图 RGB Only · &lt;50ms）</text>
+  <text x="50" y="156" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.2" fill="#334155">5 Proxy + 4+1 原语 + 联合优化 + E_pre</text>
+
+  <!-- Baseline 1 -->
+  <rect x="38" y="176" width="248" height="46" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+  <text x="50" y="195" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#C2410C">1. Skippy (SIGGRAPH '17)</text>
+  <text x="50" y="212" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10" fill="#475569">喂 GT 3D Mesh 上限 · 单视图 3D 曲线</text>
+
+  <!-- Baseline 2 -->
+  <rect x="38" y="232" width="248" height="46" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="50" y="251" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">2. AI + Blender 插件 (MCP / bpy)</text>
+  <text x="50" y="268" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10" fill="#475569">满配 GT 场景 + 1–3 轮自检 · 20–90s</text>
+
+  <!-- Baseline 3 -->
+  <rect x="38" y="288" width="248" height="42" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="50" y="306" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#15803D">3. Manual Blender（User Study）</text>
+  <text x="50" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10" fill="#475569">手动 3D Bézier / K 帧 · 效率与负荷锚点</text>
+
+  <!-- Ref + Ablations -->
+  <rect x="38" y="340" width="248" height="94" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="50" y="358" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">+ 朴素反投影参照 &amp; 5 组核心消融</text>
+  <text x="50" y="375" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">• Direct Monocular Depth Lifting + Spline</text>
+  <text x="50" y="391" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">• w/o 4+1 Primitives · w/o E_clearance (SDF)</text>
+  <text x="50" y="407" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">• w/o E_occlusion · w/o Outer Discrete Search</text>
+  <text x="50" y="423" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">• w/o E_preserve^(t)（Round 2 漂移消融）</text>
+
+  <!-- Connecting arrows to 3 Pillars -->
+  <path d="M 300 180 L 344 134" stroke="#2563EB" stroke-width="2" marker-end="url(#arrB)"/>
+  <path d="M 300 260 L 344 260" stroke="#EA580C" stroke-width="2" marker-end="url(#arrO)"/>
+  <path d="M 300 340 L 344 386" stroke="#0F766E" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- Pillar A: Quantitative Benchmark & Ablations -->
+  <rect x="352" y="74" width="784" height="114" rx="11" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="352" y="74" width="210" height="114" rx="11" fill="#EFF6FF"/>
+  <text x="457" y="108" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">板块 A · 定量基准与消融</text>
+  <text x="457" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#3B82F6">Quantitative &amp; Ablation</text>
+  <text x="457" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">借鉴 E.T. '24 (Simple/Compound)</text>
+  <text x="457" y="166" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">+ GenDoP / SketchPlan 消融表</text>
+
+  <text x="580" y="99" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0F172A">5 组全自动客观指标（Set A: 3–5 GT Blender 场景 × 15–20 条路线）：</text>
+  <text x="580" y="120" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#334155">① 2D 重投影误差 (Chamfer / Fréchet ↓)    ② GT 3D 穿模率 (%) ↓ &amp; 最小净空 (m) ↑</text>
+  <text x="580" y="140" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#334155">③ 前后遮挡准确率 (Occlusion Acc % ↑)    ④ Mean 3D Jerk · G² 误差 · 耗时 (&lt;50ms ↓)</text>
+  <text x="580" y="160" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">⑤ Round 2 局部编辑：未编辑段 3D 漂移量 Untouched-Segment Drift (m ↓, 验证 E_preserve)</text>
+
+  <!-- Pillar B: Controlled User Study -->
+  <rect x="352" y="203" width="784" height="114" rx="11" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.6"/>
+  <rect x="352" y="203" width="210" height="114" rx="11" fill="#FFF7ED"/>
+  <text x="457" y="237" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#C2410C">板块 B · 受控用户研究</text>
+  <text x="457" y="257" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#EA580C">Controlled User Study</text>
+  <text x="457" y="279" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">直接对标 Galvane &amp; Christie</text>
+  <text x="457" y="295" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">(SIGGRAPH 2018 Sec. 8)</text>
+
+  <text x="580" y="228" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0F172A">12–16 人组内拉丁方对比（Manual Blender vs AI+Blender vs Ours）+ 2–3 名专家访谈：</text>
+  <text x="580" y="249" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#334155">• 3 项渐进任务：Task 1 单原语 → Task 2 多段复合 → Task 3 局部再编辑（直击 Galvane 痛点）</text>
+  <text x="580" y="269" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#334155">• 效率与负荷：完成时间 (s) · 迭代轮数 · NASA-TLX 认知负荷 · Friedman/Wilcoxon 显著性</text>
+  <text x="580" y="289" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#C2410C">• 7 维 1–5 Likert 箱线图：Galvane 原 6 维 + 新增第 7 维 Editability（局部零漂移修改体验）</text>
+
+  <!-- Pillar C: Qualitative, Blind Renders & Failure Cases -->
+  <rect x="352" y="332" width="784" height="114" rx="11" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+  <rect x="352" y="332" width="210" height="114" rx="11" fill="#F0FDFA"/>
+  <text x="457" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F766E">板块 C · 定性对比与盲测</text>
+  <text x="457" y="386" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#0D9488">Visual &amp; Blind Study</text>
+  <text x="457" y="408" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">借鉴 FilmFlow · SketchPlan</text>
+  <text x="457" y="424" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="9.8" fill="#475569">GenDoP · Zhou '26 · Joubert '16</text>
+
+  <text x="580" y="357" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0F172A">4 组高冲击力论文视觉展板 + 20–30 人盲测视频排序：</text>
+  <text x="580" y="378" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#334155">• 对齐时间戳 Blender 4 帧渲染对比（FilmFlow） · 同笔触×异场景控制变量图（SketchPlan）</text>
+  <text x="580" y="398" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#334155">• Set B 野生单图 3D Proxy + 2D 虚实重投影 Gallery（E.T. 视锥 + GenDoP 4+1 分色）</text>
+  <text x="580" y="418" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">• 双盲视频 AUR 排序 + 选中率/唯一最佳率（Zhou '26） · 坦诚 Failure Cases 专节（Joubert '16）</text>
+</svg>

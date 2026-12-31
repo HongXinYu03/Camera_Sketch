@@ -1,0 +1,45 @@
+# Paper Overleaf & archives
+paper_overleaf/
+siggraph27_overleaf.zip
+*.zip
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Frontend build & caches
+node_modules/
+frontend/dist/
+dist/
+.vite/
+Camera_Trajectory/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Heavy binary outputs & downloaded third-party reference PDFs (exceed GitHub size limits)
+experiments/outputs/
+experiments/showcase/
+experiments/scenes/*.blend
+essay/papers/
+
+# experiments content 
+experiments/

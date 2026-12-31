@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 310" width="1040" height="310">
+  <rect width="1040" height="310" rx="14" fill="#F8FAFC"/>
+  <text x="520" y="32" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Christie, Olivier &amp; Normand (CGF 2008) 原文真实分类体系：两大主干 × 七个子类</text>
+
+  <!-- LEFT BRANCH: Section 4 Interactive -->
+  <rect x="26" y="54" width="460" height="234" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+  <rect x="26" y="54" width="460" height="36" rx="12" fill="#EFF6FF"/>
+  <text x="256" y="77" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="14" font-weight="700" fill="#1E40AF">Sec. 4 · Interactive Camera Control（交互式相机控制）</text>
+
+  <rect x="44" y="104" width="424" height="50" rx="7" fill="#F8FAFC" stroke="#BFDBFE"/>
+  <text x="58" y="124" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">4.1 Direct Control（直接控制）</text>
+  <text x="58" y="143" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.8" fill="#475569">传统 3D 视口直接操纵（轨迹球、飞越、手调坐标与旋转）</text>
+
+  <rect x="44" y="164" width="424" height="50" rx="7" fill="#F8FAFC" stroke="#BFDBFE"/>
+  <text x="58" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">4.2 Through-the-Lens Control（像平面控制）</text>
+  <text x="58" y="203" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.8" fill="#475569">在 2D 镜头画面里直接拖点/钉特征点反解 3D 相机（Gleicher '92）</text>
+
+  <rect x="44" y="224" width="424" height="50" rx="7" fill="#F8FAFC" stroke="#BFDBFE"/>
+  <text x="58" y="244" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">4.3 Assisted Control（辅助控制）</text>
+  <text x="58" y="263" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.8" fill="#475569">系统自动防碰撞/路径引导，降低操控难度（HoverCam '05、StyleCam '02）</text>
+
+  <!-- RIGHT BRANCH: Section 5 Automated / Declarative -->
+  <rect x="510" y="54" width="504" height="234" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect x="510" y="54" width="504" height="36" rx="12" fill="#F0FDF4"/>
+  <text x="762" y="77" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">Sec. 5 · Automated / Declarative（自动与声明式相机控制）</text>
+
+  <rect x="528" y="104" width="228" height="78" rx="7" fill="#F8FAFC" stroke="#BBF7D0"/>
+  <text x="540" y="124" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#166534">5.1 Reactive（反应式）</text>
+  <text x="540" y="143" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#475569">基于电影 Idiom 状态机、</text>
+  <text x="540" y="160" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#475569">弹簧阻尼与实时规则响应</text>
+
+  <rect x="768" y="104" width="228" height="78" rx="7" fill="#F8FAFC" stroke="#BBF7D0"/>
+  <text x="780" y="124" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#166534">5.2 Optimization（优化式）</text>
+  <text x="780" y="143" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#475569">把构图/可视性写成目标函数</text>
+  <text x="780" y="160" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#475569">软求解最优机位（如 CamDroid）</text>
+
+  <rect x="528" y="194" width="228" height="78" rx="7" fill="#F8FAFC" stroke="#BBF7D0"/>
+  <text x="540" y="214" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#166534">5.3 Constraint（约束满足）</text>
+  <text x="540" y="233" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#475569">把构图写成代数/区间硬约束，</text>
+  <text x="540" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#475569">完整搜索满足全部条件的解域</text>
+
+  <rect x="768" y="194" width="228" height="78" rx="7" fill="#F8FAFC" stroke="#BBF7D0"/>
+  <text x="780" y="214" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#166534">5.4 Constrained Opt.（混合）</text>
+  <text x="780" y="233" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#475569">先用硬约束缩小可行解空间，</text>
+  <text x="780" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', Arial, sans-serif" font-size="10.5" fill="#475569">再在可行域内做目标函数优化</text>
+</svg>

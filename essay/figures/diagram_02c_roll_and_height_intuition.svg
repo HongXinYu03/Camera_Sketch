@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 390" width="1080" height="390">
+  <rect width="1080" height="390" rx="14" fill="#F8FAFC"/>
+  <text x="540" y="32" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">真实场景还原：图 6 热力图里的“蓝区 / 红区 / 紫区”到底拍出了什么画面？</text>
+
+  <!-- CARD 1: BLUE ZONE (Rolled / Tilted Horizon) -->
+  <rect x="24" y="54" width="330" height="314" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8"/>
+  <rect x="24" y="54" width="330" height="34" rx="10" fill="#DBEAFE"/>
+  <text x="189" y="76" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E40AF">热力图【蓝色区域】：Roll ≠ 0°（画面歪斜）</text>
+
+  <!-- Tilted screen preview -->
+  <rect x="48" y="102" width="282" height="148" rx="6" fill="#0F172A"/>
+  <!-- Tilted horizon & actors -->
+  <g transform="rotate(-18 189 176)">
+    <line x1="20" y1="192" x2="360" y2="192" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6,4"/>
+    <!-- Actor A -->
+    <rect x="112" y="138" width="22" height="54" rx="4" fill="#E2E8F0"/>
+    <circle cx="123" cy="128" r="10" fill="#E2E8F0"/>
+    <!-- Actor B -->
+    <rect x="234" y="138" width="22" height="54" rx="4" fill="#CBD5E1"/>
+    <circle cx="245" cy="128" r="10" fill="#CBD5E1"/>
+  </g>
+  <!-- Tilted camera badge -->
+  <text x="189" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#FCA5A5" font-weight="700">✗ 地平线歪了 18°！像歪着脖子看世界</text>
+  <text x="189" y="238" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#94A3B8">虽然 A、B 勉强都在画面里，但画面歪斜令人眩晕</text>
+
+  <text x="189" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">为什么会这样？</text>
+  <text x="189" y="295" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#475569">为了把 A、B 硬塞进指定屏幕坐标，</text>
+  <text x="189" y="314" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#475569">站在这个机位的相机被迫“歪头”拍摄。</text>
+  <text x="189" y="346" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#DC2626">→ 电影摄影判定：不可用机位</text>
+
+  <!-- CARD 2: RED ZONE (Roll = 0, Level Horizon) -->
+  <rect x="375" y="54" width="330" height="314" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+  <rect x="375" y="54" width="330" height="34" rx="10" fill="#FEE2E2"/>
+  <text x="540" y="76" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#B91C1C">热力图【红色窄带】：Roll = 0°（黄金机位）</text>
+
+  <!-- Level screen preview -->
+  <rect x="399" y="102" width="282" height="148" rx="6" fill="#0F172A"/>
+  <!-- Thirds grid -->
+  <line x1="493" y1="102" x2="493" y2="250" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="587" y1="102" x2="587" y2="250" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Perfectly level horizon -->
+  <line x1="399" y1="196" x2="681" y2="196" stroke="#4ADE80" stroke-width="2.2"/>
+  <!-- Actor A upright -->
+  <rect x="482" y="142" width="22" height="54" rx="4" fill="#E2E8F0"/>
+  <circle cx="493" cy="132" r="10" fill="#E2E8F0"/>
+  <!-- Actor B upright -->
+  <rect x="576" y="142" width="22" height="54" rx="4" fill="#CBD5E1"/>
+  <circle cx="587" cy="132" r="10" fill="#CBD5E1"/>
+  <text x="540" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#86EFAC" font-weight="700">✓ 地平线绝对水平 + A/B 稳落三分线</text>
+  <text x="540" y="238" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#94A3B8">相机端平拍摄，建筑竖直、人物端正</text>
+
+  <text x="540" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">为什么图 6 要找红色脊线？</text>
+  <text x="540" y="295" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#475569">只有把相机放在 Toric 曲面的红色条带上，</text>
+  <text x="540" y="314" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#475569">才能同时兼顾“构图精准”与“不歪头”。</text>
+  <text x="540" y="346" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#15803D">→ 电影摄影判定：最佳合法轨迹区</text>
+
+  <!-- CARD 3: PURPLE ZONE (Floor / Ceiling Collision) -->
+  <rect x="726" y="54" width="330" height="314" rx="10" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="1.8"/>
+  <rect x="726" y="54" width="330" height="34" rx="10" fill="#F3E8FF"/>
+  <text x="891" y="76" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#6B21A8">热力图【紫色禁区】：擦地 / 撞天花板</text>
+
+  <!-- 3D Room side-view cutaway -->
+  <rect x="750" y="102" width="282" height="148" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <!-- Ceiling danger band -->
+  <rect x="750" y="102" width="282" height="28" fill="#A855F7" fill-opacity="0.25"/>
+  <line x1="750" y1="130" x2="1032" y2="130" stroke="#9333EA" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="891" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#6B21A8" font-weight="700">天花板禁区 (&gt; 4.5m) ✗ 撞顶</text>
+  <!-- Floor danger band -->
+  <rect x="750" y="220" width="282" height="30" fill="#A855F7" fill-opacity="0.25"/>
+  <line x1="750" y1="220" x2="1032" y2="220" stroke="#9333EA" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="891" y="239" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#6B21A8" font-weight="700">地板禁区 (&lt; 0.5m) ✗ 擦地/穿模</text>
+  <!-- Safe flight corridor in middle -->
+  <rect x="878" y="160" width="24" height="60" rx="3" fill="#64748B"/>
+  <circle cx="890" cy="150" r="9" fill="#64748B"/>
+  <!-- Safe camera -->
+  <rect x="782" y="166" width="26" height="16" rx="3" fill="#16A34A"/>
+  <text x="795" y="196" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#15803D" font-weight="700">✓ 安全高度</text>
+  <!-- Bad ceiling camera -->
+  <rect x="962" y="108" width="24" height="14" rx="3" fill="#DC2626"/>
+  <!-- Bad floor camera -->
+  <rect x="962" y="226" width="24" height="14" rx="3" fill="#DC2626"/>
+
+  <text x="891" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">为什么图 6(c) 要抠掉紫色区域？</text>
+  <text x="891" y="295" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#475569">即使某个机位 Roll=0°，但数学解出来的高度</text>
+  <text x="891" y="314" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#475569">可能在地板底下或天花板上面，物理上飞不到。</text>
+  <text x="891" y="346" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#6B21A8">→ 最终可行域 = 红色区 减去 紫色禁区</text>
+</svg>

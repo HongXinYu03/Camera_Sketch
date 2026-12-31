@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="620" fill="#F8FAFC" rx="12"/>
+
+  <!-- Header -->
+  <text x="30" y="36" font-size="18" font-weight="800" fill="#0F172A">类型化 3D 白模代理（Parametric White-Box Proxies）与局部坐标系全景图解</text>
+  <text x="30" y="57" font-size="12" fill="#475569">单张 2D 像素 (u, v) 经反投影 X = D(u,v)·K⁻¹[u, v, 1]ᵀ 统一抬升至初始观察相机 3D 坐标系，生成 5 类极简规则白模与解析局部标架</text>
+
+  <!-- Top Banner: Back-projection Formula Strip -->
+  <rect x="30" y="72" width="1060" height="58" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="48" y="96" font-size="13" font-weight="700" fill="#1E3A8A">统一反投影抬升公式：</text>
+  <text x="200" y="96" font-size="13.5" font-weight="700" fill="#0F172A" font-family="Menlo, monospace">X(u, v) = D(u, v) · K⁻¹ · [u, v, 1]ᵀ ∈ ℝ³</text>
+  <text x="48" y="117" font-size="11.5" fill="#334155">• (u, v)：Surveyor 挖出的 2D 像素点   • D(u, v)：单目深度值（离相机距离）   • K⁻¹：相机内参逆矩阵（像素→3D射线）   • u = -g：全局竖直向上单位向量</text>
+
+  <!-- Row 1: 3 Cards (Volume, Landmark, Edge/Path) -->
+  <!-- Card 1: Isolated Volume -->
+  <rect x="30" y="148" width="340" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="30" y="148" width="340" height="30" rx="10" fill="#DBEAFE"/>
+  <text x="44" y="168" font-size="12.5" font-weight="800" fill="#1E40AF">Proxy A · Isolated Volume（独立体积白模）</text>
+  <!-- Cylinder illustration -->
+  <ellipse cx="145" cy="295" rx="52" ry="18" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="93" y="232" width="104" height="63" fill="#F1F5F9" opacity="0.88"/>
+  <line x1="93" y1="232" x2="93" y2="295" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="197" y1="232" x2="197" y2="295" stroke="#64748B" stroke-width="1.5"/>
+  <ellipse cx="145" cy="232" rx="52" ry="18" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <!-- Origin & Axes -->
+  <circle cx="145" cy="295" r="4.5" fill="#DC2626"/>
+  <text x="128" y="311" font-size="12" font-weight="700" fill="#DC2626">O</text>
+  <line x1="145" y1="295" x2="145" y2="196" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="151" y="205" font-size="12" font-weight="700" fill="#2563EB">u (竖直)</text>
+  <line x1="145" y1="295" x2="197" y2="295" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="163" y="289" font-size="11.5" font-weight="700" fill="#DC2626">r_min</text>
+  <line x1="210" y1="232" x2="210" y2="295" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="216" y="268" font-size="11.5" font-weight="700" fill="#334155">H</text>
+  <!-- Text notes -->
+  <text x="242" y="208" font-size="11" font-weight="700" fill="#0F172A">P_vol = {O, u, r_min, H}</text>
+  <text x="242" y="228" font-size="10.5" fill="#475569">• O：底座中心点</text>
+  <text x="242" y="246" font-size="10.5" fill="#475569">• r_min：安全包围半径</text>
+  <text x="242" y="264" font-size="10.5" fill="#475569">• H：白模高度</text>
+  <text x="242" y="284" font-size="10.5" fill="#059669" font-weight="600">适用：水果车 / 广场岛</text>
+  <text x="242" y="302" font-size="10.5" fill="#059669" font-weight="600">运镜：Orbit（环绕）</text>
+  <text x="44" y="346" font-size="10.5" fill="#64748B">解析 SDF：点到圆柱水平距离 d_horiz - r_min（毫秒级防穿模）</text>
+
+  <!-- Card 2: Landmark -->
+  <rect x="390" y="148" width="340" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="390" y="148" width="340" height="30" rx="10" fill="#FEF3C7"/>
+  <text x="404" y="168" font-size="12.5" font-weight="800" fill="#92400E">Proxy C · Landmark（细长竖直轴白模）</text>
+  <!-- Tall slender cylinder -->
+  <ellipse cx="485" cy="306" rx="18" ry="7" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="467" y="205" width="36" height="101" fill="#F1F5F9" opacity="0.9"/>
+  <line x1="467" y1="205" x2="467" y2="306" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="503" y1="205" x2="503" y2="306" stroke="#64748B" stroke-width="1.5"/>
+  <ellipse cx="485" cy="205" rx="18" ry="7" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <!-- Axis & labels -->
+  <circle cx="485" cy="306" r="4.5" fill="#DC2626"/>
+  <text x="468" y="322" font-size="12" font-weight="700" fill="#DC2626">O</text>
+  <line x1="485" y1="306" x2="485" y2="188" stroke="#D97706" stroke-width="2.4" marker-end="url(#arr-dark)"/>
+  <text x="493" y="196" font-size="12" font-weight="700" fill="#B45309">a (主轴)</text>
+  <line x1="485" y1="258" x2="503" y2="258" stroke="#DC2626" stroke-width="2"/>
+  <text x="508" y="262" font-size="11" font-weight="700" fill="#DC2626">r_min</text>
+  <line x1="452" y1="205" x2="452" y2="306" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="436" y="260" font-size="11.5" font-weight="700" fill="#334155">H</text>
+  <!-- Text notes -->
+  <text x="556" y="208" font-size="11" font-weight="700" fill="#0F172A">P_axis = {O, a, r_min, H}</text>
+  <text x="556" y="228" font-size="10.5" fill="#475569">• O：底座接地点</text>
+  <text x="556" y="246" font-size="10.5" fill="#475569">• a：PCA 竖直主轴向量</text>
+  <text x="556" y="264" font-size="10.5" fill="#475569">• H：总高度（决定爬升顶）</text>
+  <text x="556" y="284" font-size="10.5" fill="#059669" font-weight="600">适用：中心路灯 / 铁塔</text>
+  <text x="556" y="302" font-size="10.5" fill="#059669" font-weight="600">运镜：Spiral（螺旋缠绕）</text>
+  <text x="404" y="346" font-size="10.5" fill="#64748B">绕后遮挡：当相机深度 z_C &gt; z_axis 时，2D 重绘线自动画虚线</text>
+
+  <!-- Card 3: Perimeter Edge / Path -->
+  <rect x="750" y="148" width="340" height="218" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="750" y="148" width="340" height="30" rx="10" fill="#D1FAE5"/>
+  <text x="764" y="168" font-size="12.5" font-weight="800" fill="#065F46">Proxy B · Edge / Path（贴地路面带白模）</text>
+  <!-- Curved ribbon path -->
+  <path d="M 778 308 Q 835 235, 922 252 Q 960 260, 982 224 L 1015 238 Q 985 285, 918 278 Q 852 272, 814 322 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="1.3"/>
+  <path d="M 796 315 Q 844 254, 920 265 Q 972 272, 998 231" fill="none" stroke="#059669" stroke-width="2.6" stroke-dasharray="6,3"/>
+  <text x="774" y="294" font-size="11.5" font-weight="700" fill="#059669">Γ(s)</text>
+  <!-- Moving frame at midpoint -->
+  <circle cx="888" cy="264" r="4.5" fill="#0F172A"/>
+  <line x1="888" y1="264" x2="938" y2="266" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="938" y="280" font-size="11.5" font-weight="700" fill="#059669">t(s) 切向</text>
+  <line x1="888" y1="264" x2="878" y2="305" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="842" y="317" font-size="11.5" font-weight="700" fill="#DC2626">n(s) 侧向</text>
+  <line x1="888" y1="264" x2="888" y2="214" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="894" y="218" font-size="11.5" font-weight="700" fill="#2563EB">u 竖直</text>
+  <!-- Notes -->
+  <text x="764" y="346" font-size="10.5" fill="#475569">P_curve = {Γ(s), t(s), n(s), u} · 沿线移动标架（n = u × t）</text>
+  <text x="764" y="360" font-size="10.5" fill="#059669" font-weight="600">适用：广场路缘 / 乡间小路 → 运镜：Follow（跟随）</text>
+
+  <!-- Row 2: 2 Wide Cards (Aperture/Gap, Solid Boundary/Facade) -->
+  <!-- Card 4: Aperture / Gap -->
+  <rect x="30" y="384" width="520" height="210" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="30" y="384" width="520" height="30" rx="10" fill="#CFFAFE"/>
+  <text x="44" y="404" font-size="12.5" font-weight="800" fill="#155E75">Proxy D · Aperture / Gap（双柱门框负空间白模 — 本项目新增）</text>
+  <!-- Two pillars + lintel -->
+  <rect x="85" y="440" width="26" height="118" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/>
+  <rect x="215" y="440" width="26" height="118" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/>
+  <rect x="85" y="432" width="156" height="18" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+  <!-- Portal center & axes -->
+  <circle cx="163" cy="505" r="5" fill="#0891B2"/>
+  <text x="170" y="500" font-size="12" font-weight="700" fill="#0E7490">O_p (门心)</text>
+  <!-- b_span & w_p -->
+  <line x1="111" y1="505" x2="215" y2="505" stroke="#0891B2" stroke-width="2" stroke-dasharray="4,2" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+  <text x="128" y="523" font-size="11.5" font-weight="700" fill="#0E7490">w_p (门宽) / b_span</text>
+  <!-- n_pass piercing through -->
+  <line x1="130" y1="548" x2="196" y2="465" stroke="#7C3AED" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+  <text x="195" y="472" font-size="11.5" font-weight="700" fill="#7C3AED">n_pass (穿行法向)</text>
+  <!-- Explanation -->
+  <text x="275" y="444" font-size="11.5" font-weight="700" fill="#0F172A">P_portal = {O_p, n_pass, b_span, w_p, H_p}</text>
+  <text x="275" y="466" font-size="10.8" fill="#475569">• O_p：左右门柱 3D 锚点 X_L, X_R 的中点</text>
+  <text x="275" y="486" font-size="10.8" fill="#475569">• b_span：左柱指向右柱的单位跨度向量</text>
+  <text x="275" y="506" font-size="10.8" fill="#475569">• n_pass = u × b_span：垂直于门面的安全穿行方向</text>
+  <text x="275" y="526" font-size="10.8" fill="#475569">• w_p = ||X_R - X_L||：真实 3D 门宽（校验 A/S ≥ 1.3）</text>
+  <text x="275" y="550" font-size="10.8" fill="#059669" font-weight="700">适用：双树间隙 / 铁塔大拱门 → 运镜：Weave（穿行）</text>
+  <text x="44" y="582" font-size="10.5" fill="#64748B">硬约束：横向偏移 |δ_lat| ≤ w_p/2 - δ_safe，从数学上杜绝撞树干或撞门柱</text>
+
+  <!-- Card 5: Solid Boundary / Facade -->
+  <rect x="570" y="384" width="520" height="210" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="570" y="384" width="520" height="30" rx="10" fill="#FEE2E2"/>
+  <text x="584" y="404" font-size="12.5" font-weight="800" fill="#991B1B">Proxy E · Solid Boundary / Facade（竖直墙板白模 — 本项目新增）</text>
+  <!-- Safe half-space shading -->
+  <polygon points="622,555 758,520 822,555 686,582" fill="#DCFCE7" opacity="0.75"/>
+  <text x="712" y="566" font-size="10.5" font-weight="700" fill="#166534">安全可飞半空间</text>
+  <!-- Wall slab -->
+  <polygon points="622,555 758,520 758,434 622,464" fill="#E2E8F0" stroke="#475569" stroke-width="1.6"/>
+  <text x="652" y="492" font-size="11" font-weight="700" fill="#991B1B">实墙禁区</text>
+  <!-- Baseline -->
+  <line x1="622" y1="555" x2="758" y2="520" stroke="#DC2626" stroke-width="3"/>
+  <text x="590" y="570" font-size="11" font-weight="700" fill="#DC2626">Γ_base(s)</text>
+  <!-- Safe normal -->
+  <circle cx="690" cy="538" r="4" fill="#059669"/>
+  <line x1="690" y1="538" x2="732" y2="554" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="735" y="553" font-size="11.5" font-weight="700" fill="#059669">n_safe</text>
+  <!-- Explanation -->
+  <text x="818" y="444" font-size="11.5" font-weight="700" fill="#0F172A">P_wall = {Γ_base(s), n_safe, u, H}</text>
+  <text x="818" y="466" font-size="10.8" fill="#475569">• Γ_base(s)：墙脚与地面交界线</text>
+  <text x="818" y="486" font-size="10.8" fill="#475569">• n_safe：指向街道/安全侧的法向</text>
+  <text x="818" y="506" font-size="10.8" fill="#475569">• 半空间约束：(C - Γ_base)·n_safe ≥ d_safe</text>
+  <text x="818" y="532" font-size="10.8" fill="#059669" font-weight="700">适用：左右临街建筑 / 实墙</text>
+  <text x="818" y="550" font-size="10.8" fill="#059669" font-weight="700">运镜：沿墙 Follow（禁止 Orbit/Weave）</text>
+  <text x="584" y="582" font-size="10.5" fill="#64748B">点到墙板距离仅需一次向量点积，彻底杜绝相机穿墙或绕到建筑背面</text>
+</svg>

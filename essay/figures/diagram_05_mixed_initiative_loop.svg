@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 310" width="1020" height="310">
+  <defs>
+    <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B6E8C"/>
+    </marker>
+  </defs>
+  <rect width="1020" height="310" rx="14" fill="#F8FAFC"/>
+  <text x="510" y="32" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">草图交互心智模型：如何同时跨越“执行鸿沟”与“评估鸿沟”</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="68" width="205" height="145" rx="10" fill="#FFFFFF" stroke="#3B6E8C" stroke-width="1.8"/>
+  <text x="130" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">1. 人类空间心智</text>
+  <text x="130" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">“绕过雕像再穿过拱门”</text>
+  <rect x="48" y="140" width="165" height="52" rx="6" fill="#EFF6FF"/>
+  <text x="130" y="161" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">一笔 2D 草图</text>
+  <text x="130" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#3B82F6">跨越执行鸿沟 (Norman)</text>
+
+  <line x1="233" y1="140" x2="275" y2="140" stroke="#3B6E8C" stroke-width="2.2" marker-end="url(#am)"/>
+
+  <!-- Step 2 -->
+  <rect x="283" y="68" width="215" height="145" rx="10" fill="#FFFFFF" stroke="#3B6E8C" stroke-width="1.8"/>
+  <text x="390" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">2. AI 主动承担 80% 推理</text>
+  <text x="390" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">自动切段 · 可供性 · 构图 · 节奏</text>
+  <rect x="303" y="140" width="175" height="52" rx="6" fill="#F0FDF4"/>
+  <text x="390" y="161" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#15803D">Mixed-Initiative AI</text>
+  <text x="390" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#16A34A">Horvitz (CHI 1999)</text>
+
+  <line x1="498" y1="140" x2="540" y2="140" stroke="#3B6E8C" stroke-width="2.2" marker-end="url(#am)"/>
+
+  <!-- Step 3 -->
+  <rect x="548" y="68" width="215" height="145" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="655" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#92400E">3. Redrawn Stroke 外显反馈</text>
+  <text x="655" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">原图叠加分段、锚点与导演说明</text>
+  <rect x="568" y="140" width="175" height="52" rx="6" fill="#FEF3C7"/>
+  <text x="655" y="161" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">一眼判定 Satisfy?</text>
+  <text x="655" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#D97706">跨越评估鸿沟 (零黑盒试错)</text>
+
+  <line x1="763" y1="140" x2="805" y2="140" stroke="#3B6E8C" stroke-width="2.2" marker-end="url(#am)"/>
+
+  <!-- Step 4 -->
+  <rect x="813" y="68" width="180" height="145" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <text x="903" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0F766E">4. 确认门控渲染</text>
+  <text x="903" y="124" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#334155">Satisfy 后触发</text>
+  <text x="903" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#334155">Blender 3D 编译</text>
+  <text x="903" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E">省去 90% 手动 K 帧</text>
+
+  <!-- Bottom Edit Loop -->
+  <path d="M 655 213 L 655 266 L 390 266 L 390 218" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#am)"/>
+  <rect x="430" y="248" width="186" height="32" rx="16" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="523" y="268" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">No Satisfy → 局部编辑 (解决 Galvane 痛点)</text>
+</svg>

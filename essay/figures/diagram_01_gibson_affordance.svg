@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 340" width="1080" height="340">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="340" rx="14" fill="#F8FAFC"/>
+  <text x="540" y="32" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Gibson 生态可供性：4 类空间原型如何消除 2D 笔触的 3D 歧义</text>
+
+  <!-- Card 1: Detached Object -->
+  <rect x="24" y="54" width="244" height="264" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <rect x="24" y="54" width="244" height="30" rx="10" fill="#DBEAFE"/>
+  <text x="146" y="74" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E40AF">P1 独立体 (Detached Object)</text>
+  <!-- Top-down schematic -->
+  <circle cx="146" cy="152" r="24" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+  <text x="146" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#FFF" font-weight="700">纪念碑</text>
+  <circle cx="146" cy="152" r="38" fill="none" stroke="#94A3B8" stroke-dasharray="4,3"/>
+  <path d="M 92 162 A 55 55 0 1 1 198 168" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ab)"/>
+  <line x1="100" y1="152" x2="192" y2="152" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="146" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#2563EB" font-weight="600">✓ Orbit (Wrapping) 绕行</text>
+  <text x="146" y="226" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#15803D" font-weight="600">正向：四周开放，支持环绕/升降</text>
+  <text x="146" y="246" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#DC2626">禁忌：严禁穿透实体中心 (d≥r_safe)</text>
+  <text x="146" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#64748B">激活 Kinetic Depth Effect</text>
+  <text x="146" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#64748B">→ 强化单图 3D 立体感</text>
+
+  <!-- Card 2: Aperture -->
+  <rect x="286" y="54" width="244" height="264" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.6"/>
+  <rect x="286" y="54" width="244" height="30" rx="10" fill="#DCFCE7"/>
+  <text x="408" y="74" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#166534">P2 孔洞/拱门 (Aperture)</text>
+  <!-- Arch top-down -->
+  <rect x="316" y="138" width="52" height="28" rx="3" fill="#64748B"/>
+  <rect x="448" y="138" width="52" height="28" rx="3" fill="#64748B"/>
+  <rect x="372" y="140" width="72" height="24" fill="#DCFCE7" stroke="#16A34A" stroke-dasharray="3,2"/>
+  <text x="408" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#166534" font-weight="700">A / S ≥ 1.30</text>
+  <path d="M 408 202 L 408 104" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ab)"/>
+  <text x="408" y="226" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#15803D" font-weight="600">正向：居中穿行 Weave (Piercing)</text>
+  <text x="408" y="246" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#DC2626">禁忌：禁止降级为普通贴面平移</text>
+  <text x="408" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#64748B">Warren &amp; Whang (1987) 临界比</text>
+  <text x="408" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#64748B">→ Forward 对齐光流 FOE</text>
+
+  <!-- Card 3: Attached Surface -->
+  <rect x="548" y="54" width="244" height="264" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.6"/>
+  <rect x="548" y="54" width="244" height="30" rx="10" fill="#FFEDD5"/>
+  <text x="670" y="74" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#9A3412">P3 实体平面 (Attached Surface)</text>
+  <!-- Solid Wall -->
+  <rect x="580" y="114" width="180" height="24" rx="3" fill="#475569"/>
+  <text x="670" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#FFF" font-weight="700">实心墙面 / 建筑立面（背后封闭）</text>
+  <path d="M 594 176 L 746 176" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ab)"/>
+  <path d="M 620 176 Q 670 86 720 176" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="670" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#DC2626" font-weight="700">✗ 严禁 Orbit / Weave 穿墙</text>
+  <text x="670" y="226" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#15803D" font-weight="600">正向：平行 Truck / Pedestal / Dolly</text>
+  <text x="670" y="246" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#DC2626">禁忌：绝对禁止绕背或穿墙</text>
+  <text x="670" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#64748B">HoverCam (I3D 2005) 等距贴面</text>
+  <text x="670" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#64748B">→ 维持法向安全距离</text>
+
+  <!-- Card 4: Path -->
+  <rect x="810" y="54" width="244" height="264" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+  <rect x="810" y="54" width="244" height="30" rx="10" fill="#EDE9FE"/>
+  <text x="932" y="74" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5B21B6">P4 连续引导体 (Path / Ground)</text>
+  <!-- Winding Road -->
+  <path d="M 850 198 C 880 160, 960 175, 1004 112" fill="none" stroke="#CBD5E1" stroke-width="28" stroke-linecap="round"/>
+  <path d="M 850 198 C 880 160, 960 175, 1004 112" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#ab)"/>
+  <text x="932" y="226" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#15803D" font-weight="600">正向：Path Follow (沿路巡航)</text>
+  <text x="932" y="246" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#DC2626">禁忌：禁止无依据深度跳变或擦地</text>
+  <text x="932" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#64748B">z(t) ≥ z_ground + h_min</text>
+  <text x="932" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#64748B">→ 贴合 Leading Lines 延伸</text>
+</svg>
